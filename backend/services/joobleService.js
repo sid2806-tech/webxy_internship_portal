@@ -1,0 +1,2 @@
+import { getJson,postJson,cleanJob } from './shared.js';
+export const jooble={id:'jooble',name:'Jooble',enabled:()=>Boolean(process.env.JOOBLE_API_KEY),async fetch(){const data=await postJson(`https://jooble.org/api/${process.env.JOOBLE_API_KEY}`,{keywords:'internship',location:'India'});return (data.jobs||[]).map(j=>cleanJob({title:j.title,company:j.company,location:j.location,applyUrl:j.link,description:j.snippet,postedAt:j.updated,salary:j.salary,category:j.type}));}};

@@ -1,0 +1,2 @@
+const buckets=new Map();
+export function rateLimit({windowMs=60000,max=60,message='Too many requests; please try again shortly.'}={}){return(req,res,next)=>{const now=Date.now(),key=req.ip||req.socket.remoteAddress||'unknown';let entry=buckets.get(key);if(!entry||entry.until<now){entry={count:0,until:now+windowMs};buckets.set(key,entry);}entry.count++;if(entry.count>max)return res.status(429).json({error:message});next();};}

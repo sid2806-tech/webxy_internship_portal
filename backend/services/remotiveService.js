@@ -1,0 +1,2 @@
+import { getJson,cleanJob } from './shared.js';
+export const remotive={id:'remotive',name:'Remotive',minIntervalMs:21600000,enabled:()=>false,async fetch(){const data=await getJson('https://remotive.com/api/remote-jobs?limit=100');return (data.jobs||[]).map(j=>cleanJob({title:j.title,company:j.company_name,location:j.candidate_required_location||'Remote',applyUrl:j.url,description:j.description,postedAt:j.publication_date,companyLogo:j.company_logo,salary:j.salary,category:j.category,work:'Remote'}));}};
